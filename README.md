@@ -20,7 +20,11 @@
 | Raw size | `<x.x MB>` (must be between 1 and 5 MB) |
 
 ## Problem statement
-[Sentence 1: context.] [Sentence 2: research question.] [Sentence 3: expected verifiable result.]
+## Problem statement
+
+The "Steam Launch Lever Panel 2026" dataset (Hugging Face, CC BY 4.0) contains 10,403 Steam games with an estimated week-1 revenue and several launch levers (demo, co-op/multiplayer, 10+ languages, price range, Mac/Linux support). 
+We want to determine which levers are associated with the highest median week-1 revenue, for games of comparable genre. 
+The pipeline stores the raw CSV on S3, cleans it, and produces an aggregated table "lever × genre → median revenue and relative difference", of which one result is independently recomputed and verified.
 
 ## S3 paths
 | Data | Path |
