@@ -1,8 +1,8 @@
 # Big Data project – [Project title]
 
 ## Authors
-- GIBERT Jules – Gr[XX]
-- RAWAT Umang – Gr[XX]
+- GIBERT Jules
+- RAWAT Umang
 
 ## Prerequisites
 - An Onyxia account (namespace: `<user-xxxx>`) with access to the S3 object storage (MinIO)
