@@ -1,8 +1,8 @@
-# Big Data project – <Project title>
+# Big Data project – [Project title]
 
 ## Authors
-- LASTNAME1 Firstname1 – Gr<XX>
-- RAWAT Umang – Gr<XX>
+- LASTNAME1 Firstname1 – Gr[XX]
+- RAWAT Umang – Gr[XX]
 
 ## Prerequisites
 - An Onyxia account (namespace: `<user-xxxx>`) with access to the S3 object storage (MinIO)
@@ -20,7 +20,7 @@
 | Raw size | `<x.x MB>` (must be between 1 and 5 MB) |
 
 ## Problem statement
-<Sentence 1: context.> <Sentence 2: research question.> <Sentence 3: expected verifiable result.>
+[Sentence 1: context.] [Sentence 2: research question.] [Sentence 3: expected verifiable result.]
 
 ## S3 paths
 | Data | Path |
