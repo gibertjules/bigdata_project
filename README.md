@@ -1,7 +1,7 @@
 # Big Data project – [Project title]
 
 ## Authors
-- LASTNAME1 Firstname1 – Gr[XX]
+- GIBERT Jules – Gr[XX]
 - RAWAT Umang – Gr[XX]
 
 ## Prerequisites
