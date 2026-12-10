@@ -1,4 +1,4 @@
-# Big Data project – # Steam Launch Levers: What Drives Week-1 Revenue?
+# Big Data project – Steam Launch Levers: What Drives Week-1 Revenue?
 
 ## Authors
 - GIBERT Jules
@@ -8,22 +8,21 @@
 - An Onyxia account (namespace: `<user-xxxx>`) with access to the S3 object storage (MinIO)
 - Onyxia service(s) used: `<e.g. Jupyter-Python / VSCode / Spark / Trino / Hop>`
 - `mc` (MinIO client) or `aws` CLI configured with the Onyxia S3 credentials
-- Python `<3.x>` + dependencies in `src/requirements.txt`
+- Python 3.10+ + dependencies in `src/requirements.txt`
 
 ## Dataset
 | Field | Value |
 |---|---|
-| Name | `<dataset name>` |
-| URL | `<https://...>` |
-| License | `<e.g. CC BY 4.0 / Licence Ouverte 2.0>` |
-| Download date | `<YYYY-MM-DD>` |
-| Raw size | `<x.x MB>` (must be between 1 and 5 MB) |
+| Name | Steam Launch Lever Panel 2026 (SteamForecast) |
+| URL | https://huggingface.co/datasets/steamforecast/steam-launch-lever-panel-2026 |
+| License | CC BY 4.0 |
+| Download date | 2026-12-10 |
+| Raw size | 1.24 MB (1,242,494 bytes, 1 CSV file, 10,403 rows × 19 columns) |
 
 ## Problem statement
-## Problem statement
 
-The "Steam Launch Lever Panel 2026" dataset (Hugging Face, CC BY 4.0) contains 10,403 Steam games with an estimated week-1 revenue and several launch levers (demo, co-op/multiplayer, 10+ languages, price range, Mac/Linux support). 
-We want to determine which levers are associated with the highest median week-1 revenue, for games of comparable genre. 
+The "Steam Launch Lever Panel 2026" dataset (Hugging Face, CC BY 4.0) contains 10,403 Steam games with an estimated week-1 revenue and several launch levers (demo, co-op/multiplayer, 10+ languages, price range, Mac/Linux support).
+We want to determine which levers are associated with the highest median week-1 revenue, for games of comparable genre.
 The pipeline stores the raw CSV on S3, cleans it, and produces an aggregated table "lever × genre → median revenue and relative difference", of which one result is independently recomputed and verified.
 
 ## S3 paths
@@ -36,10 +35,10 @@ The pipeline stores the raw CSV on S3, cleans it, and produces an aggregated tab
 ## Reproduction procedure
 1. Clone the repository: `git clone https://github.com/gibertjules/bigdata_project.git && cd bigdata_project`
 2. Launch the Onyxia service(s): `<service + config, or kubectl apply -f k8s/...>`
-3. Download the raw data: `<command>`
-4. Upload raw data to S3: `mc cp data/raw/<file> s3/<bucket>/bigdata_project/raw/`
-5. Run the pipeline: `<command, e.g. python src/pipeline.py>`
+3. Install dependencies and set the bucket: `pip install -r src/requirements.txt && export S3_BUCKET=<bucket>`
+4. Download the raw CSV and upload it to S3 (raw): `python src/ingest.py`
+5. Clean the data, then build the final dataset: `python src/clean.py && python src/pipeline.py`
 6. Check the output: `mc ls s3/<bucket>/bigdata_project/processed/`
-7. Independent verification: `<command, e.g. python src/verify.py>`
+7. Independent verification: `python src/verify.py` (must print `VERIFICATION OK`)
 
-**Restart:** `<how to rerun from scratch, e.g. mc rm --recursive --force s3/<bucket>/bigdata_project/processed/ then step 5>`
+**Restart:** `mc rm --recursive --force s3/<bucket>/bigdata_project/processed/`, then steps 5 to 7.
