@@ -1,4 +1,4 @@
-# Big Data project – [Project title]
+# Big Data project – # Steam Launch Levers: What Drives Week-1 Revenue?
 
 ## Authors
 - GIBERT Jules
