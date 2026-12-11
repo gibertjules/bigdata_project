@@ -5,8 +5,8 @@
 - RAWAT Umang
 
 ## Prerequisites
-- An Onyxia account (namespace: `<user-xxxx>`) with access to the S3 object storage (MinIO)
-- Onyxia service(s) used: `<e.g. Jupyter-Python / VSCode / Spark / Trino / Hop>`
+- An Onyxia account (namespace `user-<your-id>`, bucket named after it) with access to the S3-compatible object storage
+- Onyxia service used: VS Code (PySpark flavour); S3 credentials are injected as `AWS_*` environment variables
 - `mc` (MinIO client) or `aws` CLI configured with the Onyxia S3 credentials
 - Python 3.10+ + dependencies in `src/requirements.txt`
 
@@ -28,17 +28,17 @@ The pipeline stores the raw CSV on S3, cleans it, and produces an aggregated tab
 ## S3 paths
 | Data | Path |
 |---|---|
-| Bucket | `s3://<bucket>/` |
+| Bucket | `s3://<bucket>/` (your Onyxia bucket, e.g. `user-u-rawat-ece`) |
 | Raw | `s3://<bucket>/bigdata_project/raw/` |
-| Processed | `s3://<bucket>/bigdata_project/processed/` |
+| Processed | `s3://<bucket>/bigdata_project/processed/` (`steam_clean.parquet`, `lever_by_genre.csv`, `lever_effect.csv`, `quality_report.csv`) |
 
 ## Reproduction procedure
 1. Clone the repository: `git clone https://github.com/gibertjules/bigdata_project.git && cd bigdata_project`
-2. Launch the Onyxia service(s): `<service + config, or kubectl apply -f k8s/...>`
+2. Launch an Onyxia **VS Code (PySpark)** service with default settings and open a terminal (no custom Kubernetes manifest needed).
 3. Install dependencies and set the bucket: `pip install -r src/requirements.txt && export S3_BUCKET=<bucket>`
 4. Download the raw CSV and upload it to S3 (raw): `python src/ingest.py`
 5. Clean the data, then build the final dataset: `python src/clean.py && python src/pipeline.py`
 6. Check the output: `mc ls s3/<bucket>/bigdata_project/processed/`
-7. Independent verification: `python src/verify.py` (must print `VERIFICATION OK`)
+7. Independent verification: `python src/verify.py` (must print `RESULT: PASS`)
 
-**Restart:** `mc rm --recursive --force s3/<bucket>/bigdata_project/processed/`, then steps 5 to 7.
+**Restart:** `mc rm --recursive --force s3/<bucket>/bigdata_project/processed/`, then steps 5 to 7. If you get `InvalidAccessKeyId`, your S3 tokens expired: renew them in Onyxia (My account > Connect to storage) and export them again.
