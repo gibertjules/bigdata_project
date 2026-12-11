@@ -1,9 +1,4 @@
 """Step 3 - processing: from cleaned games to the final dataset.
-
-Final dataset 1 (lever_by_genre.csv): for each lever, each value and each genre
-cluster -> number of games and median week-1 revenue (USD).
-Final dataset 2 (lever_effect.csv): for each binary lever and genre cluster ->
-median revenue with / without the lever and the relative difference.
 """
 import numpy as np
 import pandas as pd
@@ -12,7 +7,7 @@ import config
 BINARY_LEVERS = ["T_has_demo", "T_supports_coop", "T_languages_high",
                  "platform_mac", "platform_linux"]
 ALL_LEVERS = BINARY_LEVERS + ["T_price_bin"]
-MIN_GROUP = 30  # below this, the relative difference is not reported
+MIN_GROUP = 30 
 
 
 def main():
@@ -22,7 +17,7 @@ def main():
     everything = df.assign(genre_cluster="all")
     data = pd.concat([df, everything], ignore_index=True)
 
-    # dataset 1: long table lever x value x genre
+    # dataset 1:
     parts = []
     for lever in ALL_LEVERS:
         g = (data.groupby([lever, "genre_cluster"])["week1_usd"]
@@ -37,7 +32,7 @@ def main():
     with config.open_file(config.RESULT_PATH, "wb") as f:
         summary.to_csv(f, index=False)
 
-    # dataset 2: effect of each binary lever (value 1 vs 0)
+    # dataset 2:
     rows = []
     for lever in BINARY_LEVERS:
         sub = summary[summary.lever == lever]
