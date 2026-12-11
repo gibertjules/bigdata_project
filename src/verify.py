@@ -1,8 +1,4 @@
-"""Step 4 - independent verification of the final result.
-
-The pipeline (clean.py + pipeline.py) uses pandas + parquet. Here we recompute
-the same numbers with the Python standard library only (csv + statistics),
-starting again from the RAW csv, and compare them with lever_effect.csv.
+""" independent verification of the final result: The pipeline (clean.py + pipeline.py) uses pandas + parquet
 """
 import csv
 import io
@@ -10,19 +6,14 @@ import statistics
 from collections import defaultdict
 
 import config
-
 BINARY_LEVERS = ["T_has_demo", "T_supports_coop", "T_languages_high",
                  "platform_mac", "platform_linux"]
 MIN_GROUP = 30
-
-
 def main():
-    # 1. recompute from the raw file, without pandas
-    groups = defaultdict(list)  # (lever, value, genre) -> week-1 revenue in USD
+    groups = defaultdict(list) 
     seen = set()
     with config.open_file(config.RAW_PATH, "rb") as f:
         for row in csv.DictReader(io.TextIOWrapper(f, encoding="utf-8")):
-            # same row rules as clean.py: one row per appid, revenue must be > 0
             if row["appid"] in seen or not row["y_week1_cents"] or int(row["y_week1_cents"]) <= 0:
                 continue
             seen.add(row["appid"])
@@ -32,13 +23,11 @@ def main():
                 groups[(lever, v, row["genre_cluster"])].append(usd)
                 groups[(lever, v, "all")].append(usd)
 
-    # 2. read the pipeline result
     import pandas as pd
     with config.open_file(f"{config.PREFIX}/processed/lever_effect.csv", "rb") as f:
         effect = pd.read_csv(f)
 
-    # 3. compare every row of the result
-    n_ok = n_bad = 0
+  n_ok = n_bad = 0
     for r in effect.itertuples():
         w = groups[(r.lever, "0", r.genre_cluster)]
         x = groups[(r.lever, "1", r.genre_cluster)]
@@ -60,7 +49,6 @@ def main():
     print(f"\nVerified {n_ok + n_bad} rows of lever_effect.csv: {n_ok} match, {n_bad} differ.")
     print("RESULT: PASS" if n_bad == 0 else "RESULT: FAIL")
     raise SystemExit(0 if n_bad == 0 else 1)
-
 
 if __name__ == "__main__":
     main()
