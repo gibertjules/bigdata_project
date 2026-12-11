@@ -1,6 +1,5 @@
-"""Step 1 - Download the raw CSV and upload it unchanged to Onyxia S3 (raw zone).
+""" Download the raw CSV and upload it unchanged to Onyxia S3 (raw zone).
 
-Usage:  python src/ingest.py
 """
 import hashlib
 import os
