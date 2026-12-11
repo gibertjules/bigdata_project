@@ -7,8 +7,7 @@ DATASET_URL = (
 )
 RAW_FILENAME = "steam-launch-lever-panel-2026.csv"
 
-# On Onyxia, the S3 bucket is named after your user (e.g. "user-jgibert").
-# Override with: export S3_BUCKET=<your-bucket>
+
 BUCKET = os.environ.get("S3_BUCKET", os.environ.get("VAULT_TOP_DIR", "CHANGE_ME"))
 PREFIX = f"{BUCKET}/bigdata_project"
 RAW_PATH = f"{PREFIX}/raw/{RAW_FILENAME}"
