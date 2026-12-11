@@ -58,22 +58,17 @@ def main():
         pd.concat([df] * 100, ignore_index=True).to_csv(big, index=False)
     sizes = {"x1": SRC, "x100": big}
 
-    want = sys.argv[2].split(",") if len(sys.argv) > 2 else ["pandas", "duckdb", "pyspark"]
-    engines = {}
+    engines = {"pandas": run_pandas}
+    try:
+        import duckdb  # noqa: F401
+        engines["duckdb"] = run_duckdb
+    except ImportError:
+        print("[skip] duckdb: pip install duckdb")
     spark_startup = None
-    if "pandas" in want:
-        engines["pandas"] = run_pandas
-    if "duckdb" in want:
-        try:
-            import duckdb  # noqa: F401
-            engines["duckdb"] = run_duckdb
-        except ImportError:
-            print("[skip] duckdb: pip install duckdb")
-    if "pyspark" in want:
-        try:
-            engines["pyspark"], spark_startup = make_spark_runner()
-        except Exception as e:  # pyspark / java not available
-            print(f"[skip] pyspark: {e}")
+    try:
+        engines["pyspark"], spark_startup = make_spark_runner()
+    except Exception as e:  # pyspark / java not available
+        print(f"[skip] pyspark: {e}")
 
     rows = []
     for scale, path in sizes.items():
